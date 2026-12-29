@@ -77,357 +77,194 @@
  } .carton-cell.coincide { background: #dcfce7; color de borde: var(--éxito); color: #14532d;
  } .info-box { background: #e0f2fe; borde-izquierda: 4px solid var(--primaria); relleno: 10px 12px; Radio de frontera: 6px; márgene-superior: 10px;
  } .link-preview { background: #f1f5f9; relleno: 10px; Radio de frontera: 8px; Quebra de palabras: Romper todo; tamaño-fuente: 0,88rem; borde: 1px disparte #94a3b8; margen superior: 8px;
- } </style>
-</head>
-<body>
-  <header>
+ } </Estilo>
+</Cabeza>
+<Cuerpo>
+  <encabezado>
     <h1>BINGO VIRTUAL - INSTITUTO "PEDRO P. DÍAZ"</h1>
     <p>Promoción de Excompañeros · Bolillero, Verificador y Cartones por WhatsApp</p>
-  </header>
+  </encabezado>
 
-  <nav id="mainNav">
-    <button class="active" onclick="cambiarTab('bolillero', this)">Bolillero</button>
-    <button onclick="cambiarTab('verificador', this)">Verificador de Cartones</button>
-    <button onclick="cambiarTab('whatsapp', this)">Envío por WhatsApp</button>
-  </nav>
+  <no id="mainNone">
+    <button class="active" onclick="cambiarTab('bolillero', this)">Bolillero</botón>
+    <botón="cambiarTab('verificador', this)">Verificador de Cartones</botón>
+    <botón onclick="cambiarTab('whatsapp', this)">Envío por WhatsApp</botón>
+  </ninguno>
 
-  <main>
-    <section id="tab-bolillero" class="panel active">
+  <Principal>
+    <id de sección="tab-bolillero" clase="panel activo">
       <div class="bolillero-layout">
         <div class="card" style="text-align:center;">
-          <h3 style="margin-top:0;color:var(--primary);">Última Bolilla</h3>
-          <div class="bola-actual">
-            <span class="letra" id="letraActual">-</span>
-            <span class="num" id="numActual">--</span>
+          <h3 style="margin-top:0; color:var(--primary);">Última Bolilla</h3>
+          <clase div="bola-actual">
+            <span class="letra" id="letraActual">-</tramo>
+            <span class="num" id="numActual">--</tramo>
           </div>
-          <p id="contadorBolillas" style="font-weight:700;color:var(--muted);margin:0 0 10px;">0 / 75 bolillas</p>
-          <button class="btn btn-primary btn-block" onclick="sacarBolilla()">Sacar Bolilla</button>
-          <button class="btn btn-danger btn-block" onclick="reiniciarJuego()">Reiniciar Juego</button>
+          <p id="contadorBolillas" style="font-weight:700; color:var(--apagado); margen:0 0 10px;">0 / 75 bolillas</p>
+          <button class="btn btn-primary btn-block" onclick="sacarBolilla()">Sacar Bolilla</botón>
+          <button class="btn btn-danger btn-block" onclick="reiniciarJuego()">Reiniciar Juego</botón>
         </div>
         <div class="card">
-          <h3 style="margin-top:0;color:var(--primary);">Tablero General (B - I - N - G - O)</h3>
+          <h3 style="margin-top:0; color:var(--primary);">Tablero General (B - I - N - G - O)</h3>
           <div id="tableroGeneral" class="tablero"></div>
-          <h4 style="margin:14px 0 4px;color:var(--primary);">Historial de salida</h4>
-          <div id="historialBolillas" class="historial"></div>
+          <h4 style="margin:14px 0 4px; color:var(--primary);">Historial de salida</h4>
+          <div id="historialBolillas" clase="historial"></div>
         </div>
       </div>
-    </section>
+    </sección>
 
-    <section id="tab-verificador" class="panel">
+    <id de sección="tab-verificador" clase="panel">
       <div class="card">
-        <h3 style="margin-top:0;color:var(--primary);">Verificar Cartón</h3>
+        <h3 style="margin-top:0; color:var(--primary);">Verificar Cartón</h3>
         <div class="form-row">
           <div>
-            <label for="inputVerificar">Código de cartón (ej. 0001)</label>
-            <input type="text" id="inputVerificar" placeholder="0001" />
+            <etiqueta para="inputVerificar">Código de cartón (ej. 0001)</Etiqueta>
+            <tipo de entrada="text" id="inputVerificar" marcador de posición="0001" />
           </div>
-          <div style="display:flex;align-items:flex-end;">
-            <button class="btn btn-primary" style="width:100%;" onclick="verificarCarton()">Verificar</button>
+          <div style="display:flex; align-items:flex-end;">
+            <Button class="btn btn-primary" style="width:100%;"  onclick="verificarCarton()">Check</botón>
           </div>
         </div>
         <div id="resultadoVerificador"></div>
       </div>
-    </section>
+    </sección>
 
-    <section id="tab-whatsapp" class="panel">
+    <id de sección="tab-whatsapp" clase="panel">
       <div class="card">
-        <h3 style="margin-top:0;color:var(--primary);">Generar y Enviar Cartón por WhatsApp</h3>
+        <h3 style="margin-top:0; color:var(--primary);">Generar y Enviar Cartón por WhatsApp</h3>
         <div class="form-row">
           <div>
-            <label for="waNombre">Nombre del excompañero</label>
-            <input type="text" id="waNombre" placeholder="Ej. Carlos Quispe" />
+            <etiqueta para="waNombre">Nombre del excompañero</Etiqueta>
+            <tipo de entrada="text" id="waNombre" marcador de posición="Ej. Carlos Quispe" />
           </div>
           <div>
-            <label for="waTelefono">Celular (con código de país, ej. 51987654321)</label>
-            <input type="tel" id="waTelefono" placeholder="51987654321" />
+            <etiqueta para="waTelefono">Celular (con código de país, ej. 51987654321)</Etiqueta>
+            <tipo de entrada="tel" id="waTelefono" marcador de posición="51987654321" />
           </div>
           <div>
-            <label for="waCarton">Código de cartón</label>
-            <input type="text" id="waCarton" value="0001" />
+            <etiqueta para="waCarton">Código de cartón</Etiqueta>
+            <tipo de entrada="text" id=valor "waCarton"="0001" />
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="btn btn-accent" onclick="previsualizarCartonWA()">Ver Cartón</button>
-          <button class="btn btn-primary" onclick="copiarEnlaceCarton()">Copiar Solo Link del Cartón</button>
-          <button class="btn btn-success" onclick="enviarPorWhatsApp()">Enviar por WhatsApp</button>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-accent" onclick="previsualizarCartonWA()">Ver Cartón</botón>
+          <button class="btn btn-primary" onclick="copiarEnlaceCarton()">Copiar Solo Link del Cartón</botón>
+          <button class="btn btn-success" onclick="enviarPorWhatsApp()">Enviar por WhatsApp</botón>
         </div>
-        <div id="vistaPreviaWA"></div>
+        <id div="PreviousviewWA"></div>
       </div>
-    </section>
+    </sección>
 
-    <section id="modoJugador" class="panel">
+    <id de sección="modoJugador" clase="panel">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex; justificar-contenido:espacio-entre; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
-            <h3 style="margin:0;color:var(--primary);" id="jugadorTitulo">Cartón Virtual</h3>
-            <small id="jugadorSubtitulo" style="color:var(--muted);"></small>
+            <h3  style="margin:0; color:var(--primary);"  id="jugadorTitulo">Cartón Virtual</h3>
+            <small id="jugadorSubtitulo" style="color:var(--muted);"></pequeño>
           </div>
-          <button class="btn btn-danger" onclick="limpiarMarcasJugador()">Limpiar marcas</button>
+          <button class="btn btn-danger" onclick="limpiarMarcasJugador()">Limpiar marcas</botón>
         </div>
         <div id="contenedorCartonJugador"></div>
       </div>
-    </section>
-  </main>
+    </sección>
+  </Principal>
 
-  <script>
-    const STORAGE_KEY = 'bingo_ppdiaz_estado_v1';
-    const LETRAS = ['B', 'I', 'N', 'G', 'O'];
-    let bolillasSalidas = [];
-    let jugadorCodigo = null;
-    let marcasJugador = [];
-
-    function letraDeNumero(n) {
-      if (n <= 15) return 'B';
-      if (n <= 30) return 'I';
-      if (n <= 45) return 'N';
-      if (n <= 60) return 'G';
-      return 'O';
-    }
-
-    function cambiarTab(tab, btn) {
-      document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach((b) => b.classList.remove('active'));
-      document.getElementById('tab-' + tab).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
-
-    function guardarEstado() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ bolillasSalidas }));
-    }
-
-    function cargarEstado() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (Array.isArray(data.bolillasSalidas)) {
-          bolillasSalidas = data.bolillasSalidas;
-        }
-      } catch (e) {}
-    }
-
-    function crearTablero() {
-      const cont = document.getElementById('tableroGeneral');
-      cont.innerHTML = '';
-      for (let f = 0; f < 5; f++) {
-        const letra = LETRAS[f];
-        const inicio = f * 15 + 1;
-        const lbl = document.createElement('div');
-        lbl.className = 'fila-letra';
-        lbl.textContent = letra;
-        cont.appendChild(lbl);
-
-        for (let n = inicio; n < inicio + 15; n++) {
-          const cell = document.createElement('div');
-          cell.className = 'celda-num';
-          if (bolillasSalidas.includes(n)) cell.classList.add('salio');
-          if (bolillasSalidas[bolillasSalidas.length - 1] === n) cell.classList.add('ultimo');
-          cell.textContent = n;
-          cont.appendChild(cell);
-        }
-      }
-      actualizarIndicadores();
-    }
-
-    function actualizarIndicadores() {
-      const ultimo = bolillasSalidas[bolillasSalidas.length - 1];
-      document.getElementById('letraActual').textContent = ultimo ? letraDeNumero(ultimo) : '-';
-      document.getElementById('numActual').textContent = ultimo ? String(ultimo).padStart(2, '0') : '--';
-      document.getElementById('contadorBolillas').textContent = `${bolillasSalidas.length} / 75 bolillas`;
-
-      const hist = document.getElementById('historialBolillas');
-      hist.innerHTML = bolillasSalidas
-        .slice()
-        .reverse()
-        .map((n) => `<span class="chip">${letraDeNumero(n)}-${n}</span>`)
-        .join('');
-    }
-
-    function sacarBolilla() {
-      if (bolillasSalidas.length >= 75) {
-        alert('Ya salieron las 75 bolillas.');
-        return;
-      }
-      const disponibles = [];
-      for (let n = 1; n <= 75; n++) {
-        if (!bolillasSalidas.includes(n)) disponibles.push(n);
-      }
-      const elegida = disponibles[Math.floor(Math.random() * disponibles.length)];
-      bolillasSalidas.push(elegida);
-      guardarEstado();
-      crearTablero();
-    }
-
-    function reiniciarJuego() {
-      if (!confirm('¿Reiniciar el bolillero y borrar las bolillas salidas?')) return;
-      bolillasSalidas = [];
-      guardarEstado();
-      crearTablero();
-    }
-
-    function seededRandom(seedStr) {
-      let h = 2166136261 >>> 0;
-      for (let i = 0; i < seedStr.length; i++) {
-        h ^= seedStr.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return function () {
-        h += 0x6d2b79f5;
-        let t = Math.imul(h ^ (h >>> 15), 1 | h);
-        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    function generarCarton(codigo) {
-      const code = String(codigo || '0001').trim().toUpperCase();
-      const rand = seededRandom('PPDIAZ_' + code);
-      const columnas = [];
-      for (let c = 0; c < 5; c++) {
-        const min = c * 15 + 1;
-        const pool = [];
-        for (let n = min; n < min + 15; n++) pool.push(n);
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(rand() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-        columnas.push(pool.slice(0, 5));
-      }
-      const grid = [];
-      for (let r = 0; r < 5; r++) {
-        const fila = [];
-        for (let c = 0; c < 5; c++) {
-          if (r === 2 && c === 2) fila.push('LIBRE');
-          else fila.push(columnas[c][r]);
-        }
-        grid.push(fila);
-      }
-      return { codigo: code, grid };
-    }
-
-    function construirHTMLCarton(carton, interactivo) {
-      let html = `<div class="carton-bingo"><div class="carton-header"><h3>Cartón #${carton.codigo}</h3><small>Instituto Pedro P. Díaz</small></div><div class="carton-grid">`;
-      LETRAS.forEach((l) => {
-        html += `<div class="col-h">${l}</div>`;
-      });
-      carton.grid.forEach((fila) => {
-        fila.forEach((val) => {
-          if (val === 'LIBRE') {
-            html += `<div class="carton-cell libre">LIBRE</div>`;
-          } else {
-            const coincide = bolillasSalidas.includes(val);
-            const marcado = interactivo && marcasJugador.includes(val);
-            const cls = marcado ? 'marcado' : coincide ? 'coincide' : '';
-            const onclick = interactivo ? `onclick="toggleMarcaJugador(${val})"` : '';
-            html += `<div class="carton-cell ${cls}" ${onclick}>${val}</div>`;
-          }
-        });
-      });
-      html += '</div></div>';
-      return html;
-    }
-
-    function verificarCarton() {
-      const codigo = document.getElementById('inputVerificar').value.trim();
-      if (!codigo) return;
-      const carton = generarCarton(codigo);
-      let aciertos = 1;
-      carton.grid.forEach((fila) =>
-        fila.forEach((val) => {
-          if (typeof val === 'number' && bolillasSalidas.includes(val)) aciertos++;
-        })
-      );
-      document.getElementById('resultadoVerificador').innerHTML = `
-        <div class="info-box">
-          <strong>Cartón ${carton.codigo}:</strong> ${aciertos} de 25 casillas coinciden hasta el momento (marcadas en verde).
-        </div>
-        ${construirHTMLCarton(carton, false)}
-      `;
-    }
-
-    function construirLinkCarton(codigo, nombre) {
-      const base = window.location.href.split('?')[0];
-      const c = encodeURIComponent(String(codigo || '0001').trim().toUpperCase());
-      const n = encodeURIComponent(String(nombre || 'Excompañero').trim());
-      return `${base}?c=${c}&n=${n}`;
-    }
-
-    function previsualizarCartonWA() {
-      const nombre = document.getElementById('waNombre').value.trim() || 'Excompañero';
-      const codigo = document.getElementById('waCarton').value.trim() || '0001';
-      const link = construirLinkCarton(codigo, nombre);
-      const carton = generarCarton(codigo);
-      document.getElementById('vistaPreviaWA').innerHTML = `
-        <div class="link-preview"><strong>Enlace del cartón:</strong><br>${link}</div>
-        ${construirHTMLCarton(carton, false)}
-      `;
-    }
-
-    function copiarEnlaceCarton() {
-      const nombre = document.getElementById('waNombre').value.trim() || 'Excompañero';
-      const codigo = document.getElementById('waCarton').value.trim() || '0001';
-      const link = construirLinkCarton(codigo, nombre);
-      navigator.clipboard.writeText(link).then(() => alert('Enlace copiado:\n' + link));
-    }
-
-    function enviarPorWhatsApp() {
-      const nombre = document.getElementById('waNombre').value.trim() || 'Excompañero';
-      const tel = document.getElementById('waTelefono').value.replace(/\D/g, '');
-      const codigo = document.getElementById('waCarton').value.trim() || '0001';
-      const link = construirLinkCarton(codigo, nombre);
-      const msg = encodeURIComponent(
-        `Hola ${nombre}, aquí tienes tu cartón virtual #${codigo} para el Bingo del Instituto Pedro P. Díaz:\n${link}`
-      );
-      const url = tel ? `https://wa.me/${tel}?text=${msg}` : `https://wa.me/?text=${msg}`;
-      window.open(url, '_blank', 'noopener');
-    }
-
-    function initModoJugador() {
-      const params = new URLSearchParams(window.location.search);
-      const c = params.get('c');
-      if (!c) return false;
-      jugadorCodigo = c.trim().toUpperCase();
-      const nombre = params.get('n') || 'Excompañero';
-      document.getElementById('mainNav').style.display = 'none';
-      document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-      document.getElementById('modoJugador').classList.add('active');
-      document.getElementById('jugadorTitulo').textContent = `Cartón #${jugadorCodigo}`;
-      document.getElementById('jugadorSubtitulo').textContent = `Jugador: ${nombre} · Toca los números para marcarlos`;
-      try {
-        marcasJugador = JSON.parse(localStorage.getItem('marcas_ppdiaz_' + jugadorCodigo) || '[]');
-      } catch (e) {
-        marcasJugador = [];
-      }
-      renderCartonJugador();
-      return true;
-    }
-
-    function renderCartonJugador() {
-      const carton = generarCarton(jugadorCodigo);
-      document.getElementById('contenedorCartonJugador').innerHTML = construirHTMLCarton(carton, true);
-    }
-
-    function toggleMarcaJugador(num) {
-      if (marcasJugador.includes(num)) {
-        marcasJugador = marcasJugador.filter((x) => x !== num);
-      } else {
-        marcasJugador.push(num);
-      }
-      localStorage.setItem('marcas_ppdiaz_' + jugadorCodigo, JSON.stringify(marcasJugador));
-      renderCartonJugador();
-    }
-
-    function limpiarMarcasJugador() {
-      if (!confirm('¿Quitar todas las marcas de tu cartón?')) return;
-      marcasJugador = [];
-      localStorage.setItem('marcas_ppdiaz_' + jugadorCodigo, JSON.stringify(marcasJugador));
-      renderCartonJugador();
-    }
-
-    if (!initModoJugador()) {
-      cargarEstado();
-      crearTablero();
-    }
-  </script>
-</body>
-</html>
+  <Script>  const STORAGE_KEY = 'bingo_ppdiaz_estado_v1'; const LETRAS = ['B', 'I', 'N', 'G', 'O']; que bolillasSalidas = []; sea jugadorCodigo = nulo; let marcasJugador = []; función letraDeNumero(n) { si (n <= 15) devuelve 'B'; si (n <= 30) devuelve 'I'; si (n <= 45) devuelven 'N'; si (n <= 60) devuelven 'G'; devolver 'O';
+ } función cambiarTab(tab, btn) { document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active')); document.querySelectorAll('botón de navegación').forEach((b) => b.classList.remove('active')); document.getElementById('tab-' + tab).classList.add('active'); if (btn) btn.classList.add('active');
+ } function guardarEstado() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ bolillasSalidas }));
+ } function cargarEstado() { try { const raw = localStorage.getItem(STORAGE_KEY); si (!raw) regresa; const data = JSON.parse(raw); if (Array.isArray(data.bolillasSalidas)) {
+ bolillasSalidas = data.bolillasSalidas;
+ }
+ } captura (e) {}
+ } function crearTablero() { const cont = document.getElementById('tableroGeneral');
+ cont.innerHTML = ''; para (sea f = 0; f < 5; f++) { const letra = LETRAS[f]; Const inicio = f * 15 + 1; const lbl = document.createElement('div');
+ lbl.className = 'fila-letra';
+ lbl.textContent = letra;
+ cont.appendChild(lbl); for (let n = inicio; n < inicio + 15; n++) { const cell = document.createElement('div');
+ cell.className = 'celda-num'; if (bolillasSalidas.includes(n)) cell.classList.add('salio'); if (bolillasSalidas[bolillasSalidas.length - 1] === n) cell.classList.add('ultimo');
+ cell.textContent = n;
+ cont.appendChild(cel);
+ }
+ }
+ actualizarIndicadores();
+ } function actualizarIndicadores() { const ultimo = bolillasSalidas[bolillasSalidas.length - 1]; document.getElementById('letraActual').textContent = ultimo ? letraDeNumero(ultimo) : '-'; document.getElementById('numActual').textContent = último ? String(ultimo).padStart(2, '0') : '--'; document.getElementById('contadorBolillas').textContent = '${bolillasSalidas.length} / 75 bolillas'; const hist = document.getElementById('historialBolillas'); 
+ hist.innerHTML = bolillasSalidas
+ .slice()
+ .reverse()
+ .map((n) => '<span class="chip">${letraDeNumero(n)}-${n}</span>')
+ .join('');
+ } función sacarBolilla() { if (bolillasSalidas.length >= 75) {
+ alert('Ya salieron las 75 bolillas.'); regreso;
+ } const disponibles = []; para (sea n = 1; n <= 75; n++) { si (!bolillasSalidas.includes(n)) disponibles.push(n);
+ } const elegida = disponibles[Math.floor(Math.random() * disponibles.length)];
+ bolillasSalidas.push(elegida);
+ guardarEstado();
+ crearTablero();
+ } function reiniciarJuego() { if (!confirm('¿Reiniciar el bolillero y borrar las bolillas salidas?')) regreso;
+ bolillasSalidas = [];
+ guardarEstado();
+ crearTablero();
+ } función seededRandom(seedStr) { sea h = 2166136261 >>> 0; para (sea i = 0; i < seedStr.length; i++) {
+ h ^= seedStr.charCodeAt(i);
+ h = Math.imul(h, 16777619);
+ } función de retorno () { 
+ h += 0x6d2b79f5; sea t = Math.imul(h ^ (h >>> 15), 1 | h);
+ t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); retorno ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+ };
+ } function generarCarton(codigo) { const code = String(codigo || '0001'). trim().toDownperCase(); const rand = seededRandom('PPDIAZ_' + code); columnas const = []; para (sea c = 0; c < 5; c++) { const min = c * 15 + 1; Constro Pool = []; para (sea n = min; n < min + 15; n++) pool.push(n); para (sea i = pool.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1));
+ [pool[i], pool[j]] = [pool[j], pool[i]];
+ }
+ columnas.push(pool.slice(0, 5));
+ } cuadrícula const = []; para (sea r = 0; r < 5; r++) { const fila = []; para (sea c = 0; c < 5; c++) { si (r === 2 && c === 2) fila.push('LIBRE'); else fila.push(columnas[c][r]);
+ }
+ grid.push(fila);
+ } return { codigo: código, cuadrícula };
+ } <b20&gt;function</b20> construirHTMLCarton(carton, interactivo) { let html = '<div class="carton-bingo"><div class="carton-header"><h3>Cartón #${carton.codigo}</h3><small>Instituto Pedro P. Díaz</small></div><div class="carton-grid">';
+ LETRAS.forEach((l) => {
+ html += '<div class="col-h">${l}</div>';
+ });
+ carton.grid.forEach((fila) => {
+ fila.forEach((val) => { if (val === 'LIBRE') {
+ html += '<div class="carton-cell libre">LIBRE</div>';
+ } else { const coincide = bolillasSalidas.includes(val); const marcado = interactivo && marcasJugador.includes(val); const cls = marcado ? 'marcado': ¿coincide? 'coincide' : ''; const onclick = interactivo ? 'onclick="toggleMarcaJugador(${val})"' : '';
+ html += '<div class="carton-cell ${cls}" ${onclick}>${val}</div>';
+ }
+ });
+ });
+ html += '</div></div>'; devolver HTML;
+ } function verificarCarton() { const codigo = document.getElementById('inputVerificar').value.trim();  si (!codigo) regresa; cartón const = generarCarton(codigo); Sean aciertos = 1;
+ carton.grid.forEach((fila) => fila.forEach((val) => { if (typeof val === 'number' && bolillasSalidas.includes(val)) aciertos++;
+ })
+ ); document.getElementById('resultadoVerificador').innerHTML = '
+ <div class="info-box">
+ <strong>Cartón ${carton.codigo}:</strong> ${aciertos} de 25 casillas coinciden hasta el momento (marcadas en verde).
+ </div> ${construirHTMLCarton(carton, false)} ';
+ } function construirLinkCarton(codigo, nombre) { const base = window.location.href.split('?') [0]; const c = encodeURIComponent(String(codigo || '0001'). trim().toDúblincas/mayúsculas()); const n = encodeURIComponent(String(nombre || 'Excompañero'). trim()); return '${base}?c=${c}&n=${n}';
+ función previsualizarCartonWA()function
+ <div class="link-preview"><strong>Enlace del cartón:</strong><br>${link}</div> ${construirHTMLCarton(carton, false)} `;
+ } function  copiarEnlaceCarton() { const nombre = document.getElementById('waNombre').value.trim() || 'Excompañero'; const codigo = document.getElementById('waCarton').value.trim() || '0001'; const link = construirLinkCarton(codigo, nombre);
+ navigator.clipboard.writeText(link).then(() => alert('Enlace copiado:\n' + link));
+ } function  enviarPorWhatsApp() { const nombre = document.getElementById('waNombre').value.trim() || 'Excompañero'; const tel = document.getElementById('waTelefono').value.replace(/\D/g, ''); const codigo = document.getElementById('waCarton').value.trim() || '0001'; const link = construirLinkCarton(codigo, nombre); const msg = encodeURIComponent( `Hola ${nombre}, aquí tienes tu cartón virtual #${codigo} para el Bingo del Instituto Pedro P. Díaz:\n${link}` ); const url = tel ? `https://wa.me/${tel}?text=${msg}` : `https://wa.me/?text=${msg}`; window.open(url, '_blank', 'noopener');
+ } function  initModoJugador() { const params = new URLSearchParams(window.location.search); const c = params.get('c'); if (!c) return  false;
+ jugadorCodigo = c.trim().toUpperCase(); const nombre = params.get('n') || 'Excompañero'; document.getElementById('mainNav').style.display = 'none'; document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active')); document.getElementById('modoJugador').classList.add('active'); document.getElementById('jugadorTitulo').textContent = `Cartón #${jugadorCodigo}`; document.getElementById('jugadorSubtitulo').textContent = `Jugador: ${nombre} · Toca los números para marcarlos`; try {
+ marcasJugador = JSON.parse(localStorage.getItem('marcas_ppdiaz_' + jugadorCodigo) || '[]');
+ } catch (e) {
+ marcasJugador = [];
+ }
+ renderCartonJugador(); return  true;
+ } function  renderCartonJugador() { const carton = generarCarton(jugadorCodigo); document.getElementById('contenedorCartonJugador').innerHTML = construirHTMLCarton(carton, true);
+ } function  toggleMarcaJugador(num) { if (marcasJugador.includes(num)) {
+ marcasJugador = marcasJugador.filter((x) => x !== num);
+ } else {
+ marcasJugador.push(num);
+ } localStorage.setItem('marcas_ppdiaz_' + jugadorCodigo, JSON.stringify(marcasJugador));
+ renderCartonJugador();
+ } function  limpiarMarcasJugador() { if (!confirm('¿Quitar todas las marcas de tu cartón?')) return;
+ marcasJugador = []; localStorage.setItem('marcas_ppdiaz_' + jugadorCodigo, JSON.stringify(marcasJugador));
+ renderCartonJugador();
+ } if (!initModoJugador()) {
+ cargarEstado();
+ crearTablero();
+ </Script></script>
+</Script></script>
+</Cuerpo></body>
