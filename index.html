@@ -633,30 +633,74 @@
       window.open(url, '_blank', 'noopener');
     }
 
-    function initModoJugador() {
-      const params = new URLSearchParams(window.location.search);
-      const c = params.get('c');
-      if (!c) return false;
-      jugadorCodigo = c.trim().toUpperCase();
-      const nombre = params.get('n') || 'Excompañero';
-      document.getElementById('mainNav').style.display = 'none';
-      document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-      document.getElementById('modoJugador').classList.add('active');
-      document.getElementById('jugadorTitulo').textContent = `Cartón #${jugadorCodigo}`;
-      document.getElementById('jugadorSubtitulo').textContent = `Jugador: ${nombre} · Toca los números para marcarlos`;
-      try {
-        marcasJugador = JSON.parse(localStorage.getItem('marcas_ppdiaz_' + jugadorCodigo) || '[]');
-      } catch (e) {
-        marcasJugador = [];
-      }
-      renderCartonJugador();
-      return true;
-    }
+  function expandirRangoCartones(codigoRaw, maxCartones = 20) {
+  const limpio = String(codigoRaw || '').trim().toUpperCase();
+  const match = limpio.match(/^([A-Z-]*?)(\d+)\s*-\s*(\d+)$/);
+  if (!match) return [limpio];
 
-    function renderCartonJugador() {
-      const carton = generarCarton(jugadorCodigo);
-      document.getElementById('contenedorCartonJugador').innerHTML = construirHTMLCarton(carton, true);
-    }
+  const prefijo = match[1];
+  const inicio = parseInt(match[2], 10);
+  const fin = parseInt(match[3], 10);
+  const ancho = Math.max(match[2].length, match[3].length);
+
+  if (isNaN(inicio) || isNaN(fin) || fin < inicio) return [limpio];
+  const total = Math.min(fin - inicio + 1, maxCartones);
+
+  const lista = [];
+  for (let i = 0; i < total; i++) {
+    lista.push(prefijo + String(inicio + i).padStart(ancho, '0'));
+  }
+  return lista;
+}
+
+function initModoJugador() {
+  const params = new URLSearchParams(window.location.search);
+  const c = params.get('c');
+  if (!c) return false;
+
+  const codigos = expandirRangoCartones(c, 20);
+  jugadorCodigo = codigos[0];
+  const nombre = params.get('n') || 'Excompañero';
+
+  document.getElementById('mainNav').style.display = 'none';
+  document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+  document.getElementById('modoJugador').classList.add('active');
+
+  document.getElementById('jugadorTitulo').textContent =
+    codigos.length > 1
+      ? `Cartones ${codigos[0]}–${codigos[codigos.length - 1]} (${codigos.length})`
+      : `Cartón #${codigos[0]}`;
+  document.getElementById('jugadorSubtitulo').textContent =
+    `Jugador: ${nombre} · Toca los números para marcarlos`;
+
+  try {
+    marcasJugador = JSON.parse(localStorage.getItem('marcas_ppdiaz_' + jugadorCodigo) || '[]');
+  } catch (e) {
+    marcasJugador = [];
+  }
+
+const cont = document.getElementById('contenedorCartonJugador');
+  if (codigos.length > 1) {
+    cont.innerHTML = codigos.map((codigo) => {
+      const carton = generarCarton(codigo);
+      return `
+        <div class="carton-item" style="margin-bottom:18px;">
+          <div style="font-weight:700; margin-bottom:6px;">Cartón #${codigo}</div>
+          ${construirHTMLCarton(carton, true)}
+        </div>
+      `;
+    }).join('');
+  } else {
+    renderCartonJugador();
+  }
+  return true;
+}
+
+function renderCartonJugador() {
+  const carton = generarCarton(jugadorCodigo);
+  document.getElementById('contenedorCartonJugador').innerHTML = construirHTMLCarton(carton, true);
+}
+
 
     function toggleMarcaJugador(num) {
       if (marcasJugador.includes(num)) {
