@@ -324,7 +324,7 @@
   <nav id="mainNav">
     <button class="active" onclick="cambiarTab('bolillero', this)">Bolillero</button>
     <button onclick="cambiarTab('verificador', this)">Verificador de Cartones</button>
-    <button onclick="cambiarTab('whatsapp', this)">Envío por WhatsApp</button>
+    <button onclick="cambiarTab('whatsapp', this)">Envío por WhatsApp</button></nav><button id="btnAudio" onclick="toggleAudio()">Audio: ON</button>
   </nav>
 
   <main>
@@ -408,7 +408,22 @@
   <script>
     const STORAGE_KEY = 'bingo_ppdiaz_estado_v1';
     const LETRAS = ['B', 'I', 'N', 'G', 'O'];
-    let bolillasSalidas = [];
+    let bolillasSalidas = [];let audioActivo = true;
+
+    function toggleAudio() {
+      audioActivo = !audioActivo;
+      const btn = document.getElementById('btnAudio');
+      if (btn) btn.textContent = audioActivo ? 'Audio: ON' : 'Audio: OFF';
+    }
+
+    function cantarBolilla(letra, num) {
+      if (!audioActivo || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(`${letra}, ${num}`);
+      msg.lang = 'es-PE';
+      msg.rate = 0.95;
+      window.speechSynthesis.speak(msg);
+    }
     let jugadorCodigo = null;
     let marcasJugador = [];
 
