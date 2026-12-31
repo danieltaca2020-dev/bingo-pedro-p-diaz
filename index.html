@@ -507,8 +507,8 @@
       bolillasSalidas.push(elegida);
       guardarEstado();
       crearTablero();
-    }
-
+    cantarBolilla(letraDeNumero(elegida), elegida);
+}
     function reiniciarJuego() {
       if (!confirm('¿Reiniciar el bolillero y borrar las bolillas salidas?')) return;
       bolillasSalidas = [];
