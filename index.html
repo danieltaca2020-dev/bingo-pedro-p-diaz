@@ -313,7 +313,27 @@
       border: 1px dashed #94a3b8;
       margin-top: 8px;
     }
-  </style>
+  /* En celular: vertical */
+#contenedorCartonJugador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* En computadora / pantallas anchas: horizontal */
+@media (min-width: 768px) {
+  #contenedorCartonJugador {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  #contenedorCartonJugador .carton-item {
+    margin-bottom: 0 !important;
+  }
+}</style>
 </head>
 <body>
   <header>
